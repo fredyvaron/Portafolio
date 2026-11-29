@@ -2,224 +2,152 @@ import React from "react";
 import Ryckmorty from "../assets/Capture_rick_and_morty.png";
 import Country from "../assets/capture_app_country.png";
 
+const projects = [
+  {
+    title: "DiagramLab",
+    period: "2026",
+    tech: ["Java", "Spring Boot 4.2", "JPA/Hibernate", "PostgreSQL", "React", "TypeScript", "Docker"],
+    description:
+      "API REST y editor web para modelado de diagramas. Incluye seguridad con roles, WebSocket/STOMP, pruebas con JUnit, Vitest y Playwright, CI en GitHub Actions y containerización con Docker Compose.",
+    repo: "https://github.com/fredyvaron/DiagramLab",
+  },
+  {
+    title: "Credit Platform",
+    period: "2026",
+    tech: ["Java 26", "Spring Boot 4.1", "JWT", "PostgreSQL", "Liquibase", "Angular", "Docker"],
+    description:
+      "Plataforma de crédito con microservicios, autenticación JWT y autorización por roles. Cubre el flujo completo desde la solicitud hasta el desembolso, con pruebas de backend y frontend.",
+    repo: "https://github.com/fredyvaron/Credit-Platform-plataforma-de-cr-dito",
+  },
+  {
+    title: "Portapapeles macOS",
+    period: "2026",
+    tech: ["Swift", "SwiftUI", "SwiftData", "AppKit", "CoreGraphics"],
+    description:
+      "Aplicación nativa para macOS con desarrollo asistido por IA y revisión manual. Incluye persistencia local, deduplicación, filtros, vista previa, atajos globales y auditoría de UX/accesibilidad.",
+    repo: "https://github.com/fredyvaron/portapapeles-macos",
+  },
+];
+
+const previousProjects = [
+  {
+    title: "Rick and Morty",
+    period: "Proyecto anterior",
+    tech: ["React", "API REST"],
+    description:
+      "Aplicación web para consultar información de la API de Rick and Morty, con búsquedas y filtrados desde endpoints.",
+    repo: "https://github.com/fredyvaron/RickAndMorty",
+    demo: "https://rick-and-morty-self-eight.vercel.app/",
+    image: Ryckmorty,
+    imageAlt: "Captura del proyecto Rick and Morty",
+  },
+  {
+    title: "Countries App",
+    period: "Proyecto anterior",
+    tech: ["Node.js", "Express", "React", "PostgreSQL"],
+    description:
+      "Aplicación para explorar países, ordenar y filtrar datos consumidos desde una API, y crear actividades asociadas a cada país.",
+    repo: "https://github.com/fredyvaron/PI-Countries-main",
+    image: Country,
+    imageAlt: "Captura del proyecto Countries App",
+  },
+];
+
+function GitHubIcon() {
+  return (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+function ProjectCard({ project }) {
+  return (
+    <article className="flex flex-col bg-gray-50 rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
+      {project.image && (
+        <img
+          src={project.image}
+          alt={project.imageAlt || `Captura del proyecto ${project.title}`}
+          className="w-full h-48 object-cover"
+          loading="lazy"
+        />
+      )}
+      <div className="p-6 flex flex-col h-full">
+        <div className="flex items-start justify-between gap-4 mb-3">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{project.title}</h3>
+          <span className="text-sm text-gray-500 dark:text-gray-400 shrink-0">{project.period}</span>
+        </div>
+        <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed flex-grow">{project.description}</p>
+        <ul className="flex flex-wrap gap-2 mb-5" aria-label={`Tecnologías usadas en ${project.title}`}>
+          {project.tech.map((item) => (
+            <li
+              key={item}
+              className="px-2.5 py-1 text-xs font-medium rounded bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-4">
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-400 hover:underline font-medium w-fit"
+            aria-label={`Ver repositorio de ${project.title} en GitHub (se abre en una nueva pestaña)`}
+          >
+            <GitHubIcon />
+            <span>Repositorio</span>
+          </a>
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-400 hover:underline font-medium w-fit"
+              aria-label={`Ver demo de ${project.title} (se abre en una nueva pestaña)`}
+            >
+              <span>Demo</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function Proyectos() {
   return (
-    <div name="proyectos">
-      <section className="bg-white dark:bg-gray-900 mx-auto">
-        <div className="py-8 px-4 mx-auto max-w-screen-lg lg:py-16 lg:px-6 ">
-          <div className="mx-auto max-w-screen-sm text-center mb-8 lg:mb-16">
-            <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
-              Proyectos
-            </h2>
-          </div>
-          <div className="grid gap-8 mb-6 m-auto lg:mb-8 md:grid-cols-3 items-center place-items-center">
-            <div className="max-w-sm bg-white rounded-lg border border-gray-200 hover:bg-gray-100 shadow-md  dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
-              <img
-                className="rounded-t-lg object-cover h-48 w-96"
-                src={Ryckmorty}
-                alt=""
-                draggable="false"
-              />
-
-              <div className="p-5">
-                <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  Rick And Morty
-                </h5>
-                <span className="text-gray-500 dark:text-gray-400">React</span>
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">
-                  La tematica de este proyecto fue obtener la informacion de la
-                  api de rick and morty, para realizar busquedas, filtrados
-                  desde los endpoints de la api
-                </p>
-                <ul className="flex space-x-4 sm:mt-0">
-                  <li>
-                    <a
-                      href="https://github.com/fredyvaron/RickAndMorty"
-                      target={"_blank"}
-                      className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://rick-and-morty-self-eight.vercel.app/"
-                      target={"_blank"}
-                      className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.51 0 10-4.48 10-10S17.51 2 12 2zm6.605 4.61a8.502 8.502 0 011.93 5.314c-.281-.054-3.101-.629-5.943-.271-.065-.141-.12-.293-.184-.445a25.416 25.416 0 00-.564-1.236c3.145-1.28 4.577-3.124 4.761-3.362zM12 3.475c2.17 0 4.154.813 5.662 2.148-.152.216-1.443 1.941-4.48 3.08-1.399-2.57-2.95-4.675-3.189-5A8.687 8.687 0 0112 3.475zm-3.633.803a53.896 53.896 0 013.167 4.935c-3.992 1.063-7.517 1.04-7.896 1.04a8.581 8.581 0 014.729-5.975zM3.453 12.01v-.26c.37.01 4.512.065 8.775-1.215.25.477.477.965.694 1.453-.109.033-.228.065-.336.098-4.404 1.42-6.747 5.303-6.942 5.629a8.522 8.522 0 01-2.19-5.705zM12 20.547a8.482 8.482 0 01-5.239-1.8c.152-.315 1.888-3.656 6.703-5.337.022-.01.033-.01.054-.022a35.318 35.318 0 011.823 6.475 8.4 8.4 0 01-3.341.684zm4.761-1.465c-.086-.52-.542-3.015-1.659-6.084 2.679-.423 5.022.271 5.314.369a8.468 8.468 0 01-3.655 5.715z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="max-w-sm  bg-white rounded-lg border border-gray-200 hover:bg-gray-100 shadow-md dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
-              <img
-                className="rounded-t-lg object-cover h-48 w-96"
-                src={Country}
-                alt=""
-                draggable="false"
-              />
-
-              <div className="p-5">
-                <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  Country
-                </h5>
-                <span className="text-gray-500 dark:text-gray-400">
-                  Node, Express, React
-                </span>
-
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">
-                  la tematica de este proyecto ordenar y filtrar los datos
-                  traidos de una api y crear diferentes tipos de actividades
-                  para cada paises.
-                </p>
-
-                <ul className="flex space-x-4 sm:mt-0">
-                  <li>
-                    <a
-                      href="https://github.com/fredyvaron/PI-Countries-main"
-                      target={"_blank"}
-                      className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="max-w-sm  bg-white rounded-lg border border-gray-200 hover:bg-gray-100 shadow-md dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
-              <img
-                className="rounded-t-lg object-cover h-48 w-96"
-                src={Country}
-                alt=""
-                draggable="false"
-              />
-
-              <div className="p-5">
-                <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  Backend
-                </h5>
-                <span className="text-gray-500 dark:text-gray-400">
-                  Node, Express, Sequalize, SendGrid
-                </span>
-
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">
-                  la tematica de este proyecto ordenar y filtrar los datos
-                  traidos de una api y crear diferentes tipos de actividades
-                  para cada paises.
-                </p>
-
-                <ul className="flex space-x-4 sm:mt-0">
-                  <li>
-                    <a
-                      href="https://github.com/fredyvaron/PI-Countries-main"
-                      target={"_blank"}
-                      className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </a>
-                  </li>
-
-                </ul>
-              </div>
-            </div>
-            <div className="max-w-sm  bg-white rounded-lg border border-gray-200 hover:bg-gray-100 shadow-md dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
-              <img
-                className="rounded-t-lg object-cover h-48 w-96"
-                src={Country}
-                alt=""
-                draggable="false"
-              />
-
-              <div className="p-5">
-                <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  Backend Ong
-                </h5>
-                <span className="text-gray-500 dark:text-gray-400">
-                  Node, Express, Sequalize, SendGrid
-                </span>
-
-                <p className="mb-3 font-normal text-gray-700 dark:text-gray-400 text-justify">
-                  la tematica de este proyecto ordenar y filtrar los datos
-                  traidos de una api y crear diferentes tipos de actividades
-                  para cada paises.
-                </p>
-
-                <ul className="flex space-x-4 sm:mt-0">
-                  <li>
-                    <a
-                      href="https://github.com/fredyvaron/PI-Countries-main"
-                      target={"_blank"}
-                      className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
-                    >
-                      <svg
-                        className="w-6 h-6"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+    <section id="proyectos" name="proyectos" className="bg-white dark:bg-gray-900">
+      <div className="py-16 px-4 mx-auto max-w-screen-lg lg:py-20 lg:px-6">
+        <div className="mx-auto max-w-screen-sm text-center mb-12">
+          <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
+            Proyectos
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 text-lg">
+            Proyectos recientes y trabajos anteriores que reflejan mi evolución en desarrollo de software.
+          </p>
         </div>
-      </section>
-    </div>
+
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Proyectos recientes</h3>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mb-14">
+          {projects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Proyectos anteriores</h3>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {previousProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

@@ -1,28 +1,40 @@
-import React from 'react'
+import React from "react";
 
 function Sobremi() {
   return (
-    <div name="sobremi">
-         <section className="bg-white dark:bg-gray-900">
-        <div className="py-10 px-4 mx-auto max-w-screen-lg lg:py-16 lg:px-6 ">
-        <div className="mx-auto max-w-screen-sm text-center mb-8 lg:mb-16">
-            <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
-              Sobre Mi
-            </h2>
-            <p className="mb-8 lg:mb-16 font-light  text-gray-500 dark:text-gray-400 sm:text-xl text-justify">
-            👣 Me formé en el bootcamp de HENRY como full stack developer, porque siempre me llamó la atención programar y automatizar tareas. Descubrí que me gusta colaborar en equipos ya que puedo ayudar y aprender de mis compañeros. 
-<br /><br />
-💻 Realicé en un grupo de ocho personas una aplicación web, en donde colaboré como desarrollador full stack, en un e-commerce de comercio electrónico de zapatillas con diferentes métodos de pago y manejo de diferentes tipos de usuario. También desarrolle una SPA donde se puede buscar información sobre los países y crear diferentes tipos de actividades para relacionarlas con diferentes países.
-<br /><br />
-🚀 Siempre me ha apasionado la tecnología y buscar la forma de aplicarla para que me ayude a realizar tareas de forma fácil. Busco siempre aprender y mejorar mis habilidades profesionales para aplicarlas de una forma más eficiente y rápido. 
+    <section id="sobremi" name="sobremi" className="bg-gray-50 dark:bg-gray-800">
+      <div className="py-16 px-4 mx-auto max-w-screen-lg lg:py-20 lg:px-6">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="mb-8 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white text-center">
+            Sobre mí
+          </h2>
+          <div className="space-y-5 text-gray-700 dark:text-gray-300 text-lg leading-relaxed">
+            <p>
+              Soy Ingeniero de Sistemas con más de 2 años de experiencia en desarrollo backend
+              de aplicaciones empresariales para los sectores de banca y educación. He participado
+              en el ciclo de vida completo del software: levantamiento de requisitos, diseño,
+              desarrollo, pruebas y despliegue.
+            </p>
+            <p>
+              Mi enfoque principal está en Java, Spring Boot, SQL, APIs REST y arquitectura de
+              microservicios. También tengo experiencia con GeneXus en proyectos empresariales,
+              trabajando con equipos multidisciplinarios bajo metodologías ágiles.
+            </p>
+            <p>
+              Actualmente curso la Maestría en Ingeniería de Software en la Universidad de los Andes,
+              donde he profundizado en arquitectura, patrones de diseño, calidad de software y
+              microservicios. Aplico estos aprendizajes con un enfoque práctico en accesibilidad,
+              usabilidad y mejora continua de los productos que construyo.
+            </p>
+            <p>
+              Utilizo herramientas de IA generativa como apoyo al desarrollo, siempre con revisión
+              crítica, pruebas y criterio técnico para asegurar resultados confiables.
             </p>
           </div>
-        
-            </div>
-            </section>
-        
-    </div>
-  )
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default Sobremi
+export default Sobremi;
